@@ -1,0 +1,300 @@
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-weight: 100;
+  font-style: normal;
+  src: url(https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumBarunGothicUltraLight.woff2)
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-weight: 300;
+  font-style: normal;
+  src: url(https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumBarunGothicLight.woff2)
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-weight: 400;
+  font-style: normal;
+  src: url(https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumBarunGothic.woff2)
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-weight: 700;
+  font-style: normal;
+  src: url(https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumBarunGothicBold.woff2)
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 100;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Thin.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Thin.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Thin.otf)
+      format("opentype");
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 300;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Light.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Light.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Light.otf)
+      format("opentype");
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Regular.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Regular.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Regular.otf)
+      format("opentype");
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 500;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Medium.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Medium.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Medium.otf)
+      format("opentype");
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 700;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Bold.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Bold.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Bold.otf)
+      format("opentype");
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 900;
+  src: url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Black.woff2)
+      format("woff2"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Black.woff)
+      format("woff"),
+    url(//fonts.gstatic.com/ea/notosanskr/v2/NotoSansKR-Black.otf)
+      format("opentype");
+}
+
+body {
+  font-family: "Noto Sans KR", "NanumBarunGothic", Arial, sans-serif;
+  background-color: #dee6ee;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center; /* 수평 중앙 정렬 */
+  align-items: center; /* 수직 중앙 정렬 */
+  height: 100vh; /* 뷰포트 높이의 100% 사용 */
+  box-sizing: border-box; /* 패딩 및 테두리를 포함한 전체 박스 모델 적용 */
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+input,
+textarea,
+select,
+input::placeholder {
+  font-family: "Noto Sans KR", "NanumBarunGothic", Arial, sans-serif;
+}
+
+/* .rain {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+} */
+
+.bill1 {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  animation: rain linear infinite;
+  opacity: 1;
+  top: -100px; /* 위에서 떨어지도록 */
+}
+
+/* 떨어지는 애니메이션 */
+@keyframes rain {
+  0% {
+    transform: translateY(-150px) rotate(0deg); /* 페이지 위에서 시작 */
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(600px) rotate(270deg); /* 중간 지점에서 회전 */
+  }
+  100% {
+    transform: translateY(800px) rotate(360deg); /* 페이지 하단으로 떨어짐 */
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .bill1 {
+    /* width: 50px;
+    height: 50px; */
+    display: none;
+  }
+}
+.container {
+  background-color: #fff;
+  margin: 0 auto;
+  /* margin-top: 5%; */
+  padding: 3rem;
+  border-radius: 3rem;
+  box-shadow: 4px 3px 1.5rem rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  /*box-sizing: border-box; /* 패딩을 포함한 박스 모델 */
+  z-index: 100;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+}
+.container h2 {
+  text-align: center;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: normal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container .recommend {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.container .recommend span {
+  color: #ffb300;
+  font-weight: bold;
+}
+.container img {
+  width: 1.8rem;
+  padding: 0 0.5rem;
+}
+.container .label-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.container .label-box span {
+  font-size: 10px;
+  font-style: italic;
+  color: #ccc;
+  font-weight: 100;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #767676;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #767676;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+input[type="text"]:focus,
+input[type="text"]:active {
+  outline: none;
+  border: 1.5px solid #305cf3;
+  transition: 0.3s;
+}
+select {
+  -webkit-appearance: none; /* 크롬 화살표 없애기 */
+  -moz-appearance: none; /* 파이어폭스 화살표 없애기 */
+  appearance: none; /* 화살표 없애기 */
+  display: inline-block;
+  background: url("../assets/angle-small-down.svg") no-repeat 97% 50%;
+
+  background-size: 18px;
+}
+select:focus,
+select:active {
+  border: 1.5px solid #305cf3;
+  outline: none;
+  transition: 0.3s;
+  background: url("../assets/angle-small-up.svg") no-repeat 97% 50%;
+  background-size: 18px;
+}
+
+input[type="submit"] {
+  width: 100%;
+  padding: 1rem 0.5rem;
+  background-color: #372ffe;
+  background-image: linear-gradient(90deg, #2882e0 20%, #372fff 80%);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 16px;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  margin-top: 1rem;
+}
+
+input[type="submit"]:hover,
+input[type="submit"]:active {
+  background-color: #0056b3;
+  background-image: linear-gradient(
+    90deg,
+    rgba(40, 130, 224, 0.8) 20%,
+    rgba(55, 47, 255, 0.8) 90%
+  );
+  transition: 0.3s;
+}
+
+.important::after {
+  content: "*";
+  color: #2882e0;
+  margin-left: 3px;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+}

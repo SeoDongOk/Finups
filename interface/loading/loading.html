@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로딩 중...</title>
+    <script type="text/javascript">
+      // 작업 상태를 주기적으로 확인하는 함수
+      function checkStatus() {
+        fetch("/check_status")
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status === "complete") {
+              // 작업이 완료되었으면 loading_complete 페이지로 리다이렉트
+              window.location.href = "/loading_complete";
+            } else {
+              // 아직 작업 중이면 1초 후 다시 상태를 확인
+              setTimeout(checkStatus, 1000);
+            }
+          });
+      }
+
+      // 서버에 검색 작업을 요청하는 함수
+      function startSearching(
+        investment_preference,
+        capital,
+        category,
+        search_term
+      ) {
+        fetch("/start_searching", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            investment_preference: investment_preference,
+            capital: capital,
+            category: category,
+            search_term: search_term,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status === "success") {
+              checkStatus(); // 작업 시작 후 상태를 확인
+            }
+          });
+      }
+
+      window.onload = function () {
+        const investment_preference = "{{ investment_preference }}";
+        const capital = "{{ capital }}";
+        const category = "{{ category }}";
+        const search_term = "{{ search_term }}";
+
+        // 서버에 검색 작업 시작 요청
+        startSearching(investment_preference, capital, category, search_term);
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/global.css') }}"
+    />
+    <style>
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        flex-direction: column;
+      }
+      .loading-spinner {
+        border: 8px solid #f3f3f3;
+        border-top: 8px solid #007bff;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 2s linear infinite;
+        margin-bottom: 20px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      p {
+        font-size: 18px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>뉴스를 추천 중입니다. 잠시만 기다려주세요...</p>
+    </div>
+  </body>
+</html>

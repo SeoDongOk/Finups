@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinUps와 함께해요💸</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+  </head>
+  <body>
+    <div class="rain">
+      <script src="{{url_for('static', filename='actions/simpleAction.js')}}"></script>
+    </div>
+    <div class="container">
+      <h2><img src="{{ url_for('static', filename='assets/megaphone.png') }}" alt="megaphone" />뉴스 추천 설정<img src="{{ url_for('static', filename='assets/news_blue.png') }}" alt="news" /></h2>
+      <p class="recommend"><span>FinUps</span>가 추천해드려요!</p>
+      <form id="newsForm" action="{{url_for('loading', filename='loading.html')}}">
+        <label for="investmentPreference" class="important">투자 성향</label>
+        <select id="investmentPreference" name="investment_preference" required>
+          <option value="" disabled selected>선택하세요</option>
+          <option value="공격투자형">공격투자형</option>
+          <option value="적극투자형">적극투자형</option>
+          <option value="위험중립형">위험중립형</option>
+          <option value="안정추구형">안정추구형</option>
+          <option value="안정형">안정형</option>
+        </select>
+
+        <span class="label-box"><label for="capital" class="important">자본총액</label><span>(참고 : 2023 보유금액별 상장주식 소유자 통계)</span></span>
+        <select id="capital" name="capital" required>
+          <option value="" disabled selected>선택하세요</option>
+          <option value="고액자산">고액자산 (5억 이상)</option>
+          <option value="중기자산">중기자산 (1억 이상 5억 미만)</option>
+          <option value="초기자산">초기자산 (1억 미만)</option>
+          <option value="새싹자산">새싹자산 (5천만원 미만)</option>
+        </select>
+        <!-- <input
+          type="text"
+          id="capital"
+          name="capital"
+          pattern="^\d+$"
+          title="숫자만 입력해주세요."
+          placeholder="숫자 입력 / (원)"
+          required
+        /> -->
+
+        <label for="category" class="important" name="category">관심사</label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>선택하세요</option>
+          <option value="금융">금융</option>
+          <option value="중기/벤처">중기/벤처</option>
+          <option value="글로벌 경제">글로벌 경제</option>
+          <option value="경제 일반">경제 일반</option>
+          <option value="증권">증권</option>
+          <option value="국제경제">국제경제</option>
+          <option value="주식">주식</option>
+          <option value="부동산">부동산</option>
+          <option value="취업/고용">취업/고용</option>
+          <option value="산업">산업</option>
+          <option value="소비자">소비자</option>
+          <option value="자동차">자동차</option>
+        </select>
+
+        <label for="searchTerm" class="important">검색어</label>
+        <input type="text" id="searchTerm" name="search_term" required />
+
+        <input type="submit" value="추천받기" >
+        </input>
+      </form>
+    </div>
+  </body>
+</html>

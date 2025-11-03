@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.search_container {
+    background-color: #fff;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    border-radius: 3rem;
+    box-shadow: 4px 3px 1.5rem rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 100%;
+    height: 95%;
+    height: 100%;
+    overflow: auto;
+    -ms-overflow-style: none;
+}
+
+.search_container::-webkit-scrollbar {
+    /* display: none; */
+    width: 5px;
+    background-color: #b5c4d3;
+}
+
+.search_container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.search_container::-webkit-scrollbar-thumb {
+    background-color: #b5c4d3;
+    border-radius: 10px;
+}
+
+.search_container::-webkit-scrollbar-track {
+    background-color: #dee6ee;
+}
+
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+header h1 .main-title {
+    font-size: 28px;
+    color: #ffb300;
+    font-weight: bold;
+    padding: 0 2px;
+}
+
+header p {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+header p .sub-title {
+    color: #ffb300;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 0 2px;
+}
+
+header .info{
+    text-align: right;
+    font-size: 10px;
+    color: #919191;
+    margin-top: 4px;
+}
+
+.news-articles {
+    margin-top: 20px;
+}
+
+.news-articles h2 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#news-list {
+    list-style-type: none;
+}
+
+#news-list li {
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    margin-bottom: 18px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#news-list li .info {
+    font-size: 13px;
+    /* color: #767676; */
+    color: #9d9ea2;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+}
+
+#news-list li .media {
+    margin-left: 0.5rem;
+}
+
+#news-list li .media::before {
+    content: '|';
+    margin-right: 0.5rem;
+}
+
+#news-list li .title {
+    text-decoration: none;
+    /* color: #007BFF; */
+    color: #2882e0;
+    font-weight: bold;
+    font-size: 18px;
+    /* line-height: 1.4; */
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    word-break: break-all;
+}
+
+#news-list li .title:hover {
+    text-decoration: underline;
+    text-underline-position: under;
+}
+
+#news-list .summary {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+    overflow: hidden;
+    white-space: normal;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: keep-all;
+}
+
+
+.page{
+    text-align: center;
+    width: 100%;
+    padding-top: 16px;
+}
+.pagination{
+    list-style: none;
+    /* display: inline-block; */
+    padding: 0;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pagination li{
+    display: inline;
+    text-align: center;
+}
+.pagination a{
+    float: left;
+    display: block;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 5px 12px;
+    color: #666;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* .pagination .first{
+    margin-right: 15px;
+}
+.pagination .last{
+    margin-left: 15px;
+} */
+.pagination .first:hover, 
+.pagination .last:hover, 
+.pagination .right:hover,
+.pagination .left:hover{
+    color: #2882e0;
+}
+.pagination a.active{
+    cursor: default;
+    color: #2882e0;
+    outline: none;
+}
+.pagination .num{
+    margin-left: 2px;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 100%;
+}
+.pagination .num:hover{
+    background-color: #2882e0;
+    color: #fff;
+    cursor: pointer;
+}

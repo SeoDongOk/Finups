@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>FinUps와 함께해요💸</title>
+    <link rel="stylesheet" href="../static/css/global.css" />
+    <link rel="stylesheet" href="../static/css/search.css" />
+  </head>
+
+  <body>
+    <div class="search_container">
+      <header>
+        <h1>
+          💸<span class="main-title">FinUps💸</span>가 추천해주는 경제 뉴스📝
+        </h1>
+        <p>
+          개인의 특성과 관심 키워드를 반영한 개인 맞춤형 뉴스만 모아 보세요!
+          <br />
+          여러분의 더 나은 투자 결정에 <span class="sub-title">FinUps</span>가
+          조금이나마 도움이 되고자 합니다.
+        </p>
+        <p class="info">TEAM FinUps : 서동옥, 이현정, 남혜원, 이솔</p>
+      </header>
+      <section class="news-articles">
+        <ul id="news-list">
+          {% for article in news %}
+          <li>
+            <p class="info">
+              <span class="date">{{ article.date }}</span>
+              <span class="media">{{ article.media }}</span>
+            </p>
+            <a href="{{ article.url }}" class="title">{{ article.title }}</a>
+            <p class="summary">{{ article.content }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        <ul class="pagination">
+          <!-- 이전 페이지로 이동 -->
+          {% if page > 10 %}
+          <a href="?page={{ page - 10 }}">Previous</a>
+          {% endif %}
+
+          <!-- 페이지 번호들 출력 -->
+          {% for num in range(1,10) %} {% if num == page %}
+          <strong>{{ num }}</strong>
+          <!-- 현재 페이지 강조 -->
+          {% else %}
+          <a href="?page={{ num }}">{{ num }}</a>
+          {% endif %} {% endfor %}
+
+          <!-- 다음 페이지로 이동 -->
+          {% if page < total_pages %}
+          <a href="?page={{ page + 10 }}">Next</a>
+          {% endif %}
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
